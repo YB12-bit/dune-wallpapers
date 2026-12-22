@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Dune wallpapers</title><meta name="viewport" content="width=device-width">
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden;font:500 15px "Segoe UI",sans-serif}iframe{border:0;width:100%;height:100%;display:block;pointer-events:none}
+nav{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);display:flex;gap:4px;padding:5px;background:#16110ee0;border-radius:10px;max-width:calc(100vw - 24px);box-sizing:border-box}
+button{font:inherit;color:#e9ddd0;background:none;border:0;border-radius:6px;padding:9px 14px;cursor:pointer}button:hover{background:#ffffff1c}button[aria-pressed=true]{background:#e9ddd0;color:#1b1410}button:focus-visible{outline:2px solid #f0a35c}</style>
+<iframe title="Wallpaper"></iframe><nav aria-label="Wallpapers"></nav>
+<!--PAGES-->
+<script>const W=[['1-golden-hour','1. Golden Hour'],['2-two-moons','2. Two Moons'],['3-something-below','3. Something Below'],['4-paper-dunes','4. Paper Dunes'],['5','5. The Walker'],['6','6. The Worm'],['7','7. The Crowd']],f=document.querySelector('iframe'),n=document.querySelector('nav');let c=0;
+const go=i=>{c=(i+7)%7;f.srcdoc=atob(document.getElementById('w'+(c+1)).textContent);[...n.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===c))};
+W.forEach((w,i)=>{const b=document.createElement('button');b.textContent=w[1];b.onclick=()=>go(i);n.append(b)});
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(c+1);if(e.key==='ArrowLeft')go(c-1);if(e.key>=1&&e.key<=7)go(e.key-1)});go(4)</script></html>
